@@ -7,7 +7,7 @@ import {
   RNHostView,
   VStack,
 } from "@expo/ui/swift-ui";
-import ColorPickerIOS from "../components/color-picker.ios";
+import ColorPickerIOS from "../../components/color-picker.ios";
 
 export default function Profile() {
   const [isOpened, setIsOpened] = useState(false);
