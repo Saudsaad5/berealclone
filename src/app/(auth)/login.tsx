@@ -1,8 +1,10 @@
 import { View, Text, TextInput, TouchableOpacity} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
 
 export default function LoginScreen() {
+    const router = useRouter()
   return (
     <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
       <View style={styles.content}>
@@ -28,7 +30,7 @@ export default function LoginScreen() {
                 <Text style={styles.buttonText}>Sign In</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity style={styles.linkButton} >
+            <TouchableOpacity style={styles.linkButton} onPress={() => router.push("/(auth)/signup")}>
                 <Text style={styles.linkButtonText}>Don't have an account?
                      <Text style={styles.linkbuttonBold}>Sign Up</Text>
                 </Text>
