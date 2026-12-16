@@ -1,10 +1,31 @@
-import { View, Text, TextInput, TouchableOpacity} from "react-native";
+import { View, Text, TextInput, TouchableOpacity, Alert} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+import { useState } from "react";
 
 export default function SignUpScreen() {
+    const [email, SetEmail] = useState("")
+    const [password, SetPassword] = useState("")
+
     const  router = useRouter()
+
+    const handleSignUp = async () => {
+      if (!email || !password){
+        Alert.alert("Error", "Please fill in all fields")
+      }
+
+      if (password.length < 3){
+        Alert.alert("Error", "Password must be at least 3 characters")
+      }
+
+      try{
+        
+      }catch (error){
+
+      }
+    }
+
   return (
     <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
       <View style={styles.content}>
@@ -18,6 +39,8 @@ export default function SignUpScreen() {
                 autoComplete="email"
                 autoCapitalize="none"
                 style={styles.input}
+                value={email}
+                onChangeText={SetEmail}
             />
             <TextInput 
                 placeholder="Password..." 
@@ -25,8 +48,10 @@ export default function SignUpScreen() {
                 autoComplete="password"
                 secureTextEntry
                 style={styles.input}
+                value={password}
+                onChangeText={SetPassword}
             />
-            <TouchableOpacity style={styles.button}  >
+            <TouchableOpacity style={styles.button} onPress={handleSignUp} >
                 <Text style={styles.buttonText}>Sign Up</Text>
             </TouchableOpacity>
 
